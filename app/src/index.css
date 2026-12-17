@@ -34,6 +34,9 @@ input, select, textarea, button { font-family: inherit; }
   body[data-print="badge"] #root { display: none !important; }
   body[data-print="badge"] .print-only { display: block; width: 90mm; }
 
+  body[data-print="permit"] #root { display: none !important; }
+  body[data-print="permit"] .print-only { display: block; }
+
   body[data-print="report"] { background: #fff; }
   body[data-print="report"] aside,
   body[data-print="report"] header,

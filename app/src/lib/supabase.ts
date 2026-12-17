@@ -96,6 +96,10 @@ export type Permit = {
   ppe?: string[];
   /** Selected work type codes; needs SUPABASE_PHASE21_MULTI_WORK_TYPES.sql. Older permits leave it empty. */
   work_types?: string[];
+  /** Internal department that asked for the permit; needs SUPABASE_PHASE23_PERMIT_FORM.sql. */
+  requester_dept?: string | null;
+  /** Repair or work order number, if any; needs SUPABASE_PHASE23_PERMIT_FORM.sql. */
+  work_order_no?: string | null;
   created_at: string;
   permit_next_step: Role | null;
   contractors: { name: string } | null;

@@ -1,5 +1,5 @@
 /** Prints with a body[data-print] marker that index.css uses to choose what reaches paper. */
-export function printWith(kind: 'badge' | 'report') {
+export function printWith(kind: 'badge' | 'report' | 'permit') {
   document.body.dataset.print = kind;
   const clear = () => {
     delete document.body.dataset.print;

@@ -11,12 +11,14 @@ import { C, L, MONO, tone, type Tone } from '../theme';
 
 export type PermitDraft = {
   title: string; contractorId: string; area: string; detail: string; startAt: string; endAt: string; workers: string;
+  requesterDept: string; workOrderNo: string;
   files: DraftFile[];
   /** PPE chosen on top of the ones marked required for the selected work types. */
   extraPpe: string[];
 };
 export const EMPTY_DRAFT: PermitDraft = {
-  title: '', contractorId: '', area: '', detail: '', startAt: '', endAt: '', workers: '', files: [], extraPpe: [],
+  title: '', contractorId: '', area: '', detail: '', startAt: '', endAt: '', workers: '', requesterDept: '', workOrderNo: '',
+  files: [], extraPpe: [],
 };
 
 type Props = {
@@ -63,6 +65,7 @@ export function Permits({ step, onStep, permitTypes, onPermitTypes, draft, onDra
     }
     const missing = [
       !draft.title.trim() && 'ชื่องาน',
+      !draft.requesterDept.trim() && 'หน่วยงานผู้ขอ',
       !contractorId && 'บริษัทผู้รับเหมา',
       !draft.area.trim() && 'พื้นที่ปฏิบัติงาน',
       !draft.startAt && 'วันเริ่ม',
@@ -94,6 +97,8 @@ export function Permits({ step, onStep, permitTypes, onPermitTypes, draft, onDra
         end_at: new Date(draft.endAt).toISOString(),
         workers: draft.workers ? Number(draft.workers) : null,
         ppe: [...new Set([...requiredPpe, ...draft.extraPpe])],
+        requester_dept: draft.requesterDept.trim(),
+        work_order_no: draft.workOrderNo.trim() || null,
       })
       .select('id, permit_no')
       .single();
@@ -236,6 +241,8 @@ function StepDetails({ draft, onDraft, contractors, contractorId, lockedName }: 
               </Select>
             )}
           </Field>
+          <Field label="หน่วยงานผู้ขอ" wide><TextInput value={draft.requesterDept} onChange={set('requesterDept')} placeholder="เช่น ฝ่ายซ่อมบำรุง, ฝ่ายผลิต 2" /></Field>
+          <Field label="เลขใบแจ้งซ่อม / ใบสั่งงาน (ถ้ามี)" wide><TextInput value={draft.workOrderNo} onChange={set('workOrderNo')} placeholder="เช่น WO-2612-015" /></Field>
           <Field label="พื้นที่ปฏิบัติงาน" wide><TextInput value={draft.area} onChange={set('area')} placeholder="เช่น หน่วยผลิต A — ชั้น 2" /></Field>
           <Field label="ลักษณะงานโดยละเอียด" wide><TextArea value={draft.detail} onChange={set('detail')} /></Field>
           <Field label="วันเริ่ม — เวลา"><TextInput type="datetime-local" value={draft.startAt} onChange={set('startAt')} /></Field>

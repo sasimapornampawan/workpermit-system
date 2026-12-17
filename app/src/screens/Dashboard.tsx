@@ -35,7 +35,7 @@ export function Dashboard({ query }: { query: string }) {
   const [filter, setFilter] = useState<Filter>('all');
   const nowMs = now.getTime();
   const q = query.trim().toLowerCase();
-  const matchesQuery = (p: Permit) => !q || [p.permit_no, p.type, p.area, p.contractors?.name ?? ''].some((s) => s.toLowerCase().includes(q));
+  const matchesQuery = (p: Permit) => !q || [p.permit_no, p.type, p.area, p.contractors?.name ?? '', p.work_order_no ?? ''].some((s) => s.toLowerCase().includes(q));
   const inFilter: Record<Filter, (p: Permit) => boolean> = {
     all: () => true,
     high: (p) => p.risk === 'สูง',

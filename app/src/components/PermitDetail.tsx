@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useCan, useProfile } from '../hooks/useAuth';
 import { notifyDataChanged, usePermitApprovals, usePermitEvents } from '../hooks/useData';
 import { PERMIT_FILES_BUCKET } from '../lib/attachments';
+import { printWith } from '../lib/print';
 import {
   PERMIT_ACTIONS, ROLE_LABEL, permitStatus, riskTone, supabase,
   type Permit, type PermitAction,
 } from '../lib/supabase';
 import { C, L, MONO, tone, type Tone } from '../theme';
 import { PermitAttachments } from './Attachments';
+import { PermitForm } from './PermitForm';
 import { Button, FormMessage, TextArea } from './form';
 import { Card, DataState, Pill } from './ui';
 
@@ -107,6 +110,8 @@ export function PermitDetail({ permit, onClose }: { permit: Permit; onClose: () 
   const fields: [string, string][] = [
     ['ประเภทงาน', permit.type],
     ['ผู้รับเหมา', permit.contractors?.name ?? '—'],
+    ['หน่วยงานผู้ขอ', permit.requester_dept || '—'],
+    ['เลขใบแจ้งซ่อม', permit.work_order_no || '—'],
     ['พื้นที่ปฏิบัติงาน', permit.area],
     ['ช่วงเวลา', permit.start_at && permit.end_at ? `${formatDateTime(permit.start_at)} – ${formatDateTime(permit.end_at)}` : '—'],
     ['จำนวนผู้ปฏิบัติงาน', permit.workers ? `${permit.workers} คน` : '—'],
@@ -120,6 +125,7 @@ export function PermitDetail({ permit, onClose }: { permit: Permit; onClose: () 
           <Pill t={statusTone}>{statusLabel}</Pill>
           <Pill t={riskTone(permit.risk)}>ความเสี่ยง{permit.risk}</Pill>
           <div style={{ flex: 1 }} />
+          <Button variant="outline" onClick={() => printWith('permit')} style={{ padding: '5px 11px', fontSize: 12 }}>พิมพ์ใบ Permit</Button>
           <Button variant="outline" onClick={onClose} style={{ padding: '5px 11px', fontSize: 12 }}>ปิดหน้าต่าง</Button>
         </div>
 
@@ -203,6 +209,10 @@ export function PermitDetail({ permit, onClose }: { permit: Permit; onClose: () 
         )}
         {!canDelete && message && <FormMessage error={message.error} style={{ marginTop: 10 }}>{message.text}</FormMessage>}
       </Card>
+      {createPortal(
+        <div className="print-only"><PermitForm permit={permit} approvals={approvals.data} /></div>,
+        document.body,
+      )}
     </div>
   );
 }
