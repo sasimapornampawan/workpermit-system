@@ -9,7 +9,7 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-const ROLES = ['safety', 'contractor', 'area_owner', 'manager'];
+const ROLES = ['safety', 'contractor', 'area_owner', 'manager', 'maintenance'];
 const MIN_PASSWORD = 8;
 
 const reply = (status: number, body: Record<string, unknown>) =>
@@ -107,6 +107,9 @@ Deno.serve(async (req) => {
       ['alerts', 'closed_by', 'การปิดแจ้งเตือน'],
       ['exam_attempts', 'started_by', 'การจัดสอบ'],
       ['user_permissions', 'set_by', 'การตั้งสิทธิ์ให้ผู้ใช้อื่น'],
+      ['repair_requests', 'requested_by', 'การแจ้งซ่อม'],
+      ['repair_requests', 'closed_by', 'การปิดงานซ่อม'],
+      ['repair_events', 'acted_by', 'ประวัติงานซ่อม'],
     ];
     for (const [table, column, label] of history) {
       const { count } = await admin.from(table).select('*', { count: 'exact', head: true }).eq(column, userId);

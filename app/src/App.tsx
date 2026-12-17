@@ -11,6 +11,7 @@ import { Findings } from './screens/Findings';
 import { AuthMessage, ChangePassword, Login } from './screens/Login';
 import { EMPTY_DRAFT, Permits, type PermitDraft } from './screens/Permits';
 import { Reports } from './screens/Reports';
+import { Repairs } from './screens/Repairs';
 import { SafetyCatalog } from './screens/SafetyCatalog';
 import { Training } from './screens/Training';
 import { Users } from './screens/Users';
@@ -21,6 +22,7 @@ type AppProps = { defaultScreen?: Screen; showEnglishLabels?: boolean };
 /** Menu entries that need a permission; the rest are visible to every signed-in user. */
 const SCREEN_PERMISSION: Partial<Record<Screen, PermissionKey>> = {
   permits: 'request_permits',
+  repairs: 'request_repairs',
   reports: 'view_reports',
   catalog: 'manage_jsa_ppe',
   users: 'manage_users',
@@ -93,6 +95,7 @@ export default function App({ defaultScreen = 'dashboard', showEnglishLabels = t
             {current === 'permits' && (
               <Permits step={step} onStep={setStep} permitTypes={permitTypes} onPermitTypes={setPermitTypes} draft={draft} onDraft={setDraft} />
             )}
+            {current === 'repairs' && <Repairs />}
             {current === 'findings' && <Findings />}
             {current === 'reports' && <Reports />}
             {current === 'catalog' && <SafetyCatalog />}

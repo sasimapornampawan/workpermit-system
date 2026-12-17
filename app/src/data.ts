@@ -1,7 +1,7 @@
 import { BRAND } from './brand';
 import type { Tone } from './theme';
 
-export type Screen = 'dashboard' | 'contractors' | 'badges' | 'training' | 'permits' | 'findings' | 'reports' | 'catalog' | 'users';
+export type Screen = 'dashboard' | 'contractors' | 'badges' | 'training' | 'permits' | 'repairs' | 'findings' | 'reports' | 'catalog' | 'users';
 
 export const NAV: { id: Screen; label: string; en: string }[] = [
   { id: 'dashboard', label: 'แดชบอร์ด', en: 'Dashboard' },
@@ -9,6 +9,7 @@ export const NAV: { id: Screen; label: string; en: string }[] = [
   { id: 'badges', label: 'บัตรผู้รับเหมา', en: 'ID Badges' },
   { id: 'training', label: 'อบรม & ทดสอบ', en: 'Training & Exam' },
   { id: 'permits', label: 'ขอ Work Permit', en: 'Permit Request' },
+  { id: 'repairs', label: 'แจ้งซ่อม', en: 'Repair Requests' },
   { id: 'findings', label: 'ข้อบกพร่อง', en: 'Inspection Findings' },
   { id: 'reports', label: 'รายงานผู้บริหาร', en: 'Reports' },
   { id: 'catalog', label: 'JSA & PPE', en: 'Hazards & PPE' },
@@ -21,6 +22,7 @@ export const SCREEN_META: Record<Screen, [title: string, subtitle: string]> = {
   badges: ['การออกบัตรผู้รับเหมา', 'ตรวจสอบคุณสมบัติ ออกบัตร และควบคุมอายุบัตร'],
   training: ['การอบรมและทดสอบ', 'หลักสูตรความปลอดภัย ผลสอบ และอายุใบรับรอง'],
   permits: ['ขอใบอนุญาตทำงาน', 'แบบฟอร์ม 4 ขั้นตอน พร้อมการชี้บ่งอันตรายและลำดับอนุมัติ'],
+  repairs: ['แจ้งซ่อมและติดตามงานซ่อม', 'บันทึกการแจ้งซ่อม รับงาน และเชื่อมกับ Work Permit'],
   findings: ['ข้อบกพร่องจากการตรวจพื้นที่', 'บันทึก ติดตาม และปิดข้อบกพร่องของผู้รับเหมา'],
   reports: ['รายงานสรุปผู้บริหาร', 'สรุปรายเดือน พร้อมแนวโน้มและข้อเสนอเชิงนโยบาย'],
   catalog: ['JSA และ PPE', 'รายการอันตราย มาตรการควบคุม และอุปกรณ์ป้องกันตามประเภทงาน'],

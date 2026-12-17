@@ -7,7 +7,7 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 // createClient throws on an empty URL, which would blank the whole app when env vars are missing.
 export const supabase = supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;
 
-export type Role = 'safety' | 'contractor' | 'area_owner' | 'manager';
+export type Role = 'safety' | 'contractor' | 'area_owner' | 'manager' | 'maintenance';
 
 export type Profile = { id: string; full_name: string; role: Role; contractor_id: string | null; must_change_password: boolean };
 
@@ -18,6 +18,7 @@ export const ROLE_LABEL: Record<Role, string> = {
   contractor: 'ผู้รับเหมา',
   area_owner: 'เจ้าของพื้นที่',
   manager: 'ผู้จัดการโรงงาน',
+  maintenance: 'ฝ่ายซ่อมบำรุง',
 };
 
 export const APPROVER_ROLES: Role[] = ['safety', 'area_owner', 'manager'];
@@ -238,3 +239,32 @@ export const asTone = (s: string): Tone => (TONES.includes(s) ? (s as Tone) : 'f
 
 const RISK_TONE: Record<string, Tone> = { 'สูง': 'bad', 'ปานกลาง': 'warn', 'ต่ำ': 'ok' };
 export const riskTone = (r: string): Tone => RISK_TONE[r] ?? 'flat';
+
+export type RepairStatus = 'new' | 'in_progress' | 'waiting_permit' | 'done' | 'cancelled';
+
+/** A repair request (แจ้งซ่อม). Needs SUPABASE_PHASE24_REPAIR.sql. */
+export type RepairRequest = {
+  id: string;
+  request_no: string;
+  equipment_no: string;
+  equipment_name: string | null;
+  area: string;
+  problem: string;
+  priority: 'ด่วน' | 'ปกติ';
+  requester_dept: string;
+  status: RepairStatus;
+  permit_id: string | null;
+  requested_by: string;
+  requested_at: string;
+  closed_at: string | null;
+  close_note: string | null;
+};
+
+export type RepairEvent = {
+  id: string;
+  repair_id: string;
+  status: RepairStatus;
+  note: string | null;
+  acted_at: string;
+  profiles: { full_name: string } | null;
+};

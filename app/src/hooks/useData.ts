@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { PermitAttachment } from '../lib/attachments';
 import {
   supabase, type AdminUser, type Alert, type Badge, type Contractor, type Course, type CourseQuestion, type ExamResult,
-  type Finding, type FindingDetail, type JsaHazard, type MonthlyReport, type PpeItem, type Permit, type PermitApproval, type PermitEvent, type Recommendation,
+  type Finding, type FindingDetail, type JsaHazard, type MonthlyReport, type PpeItem, type Permit, type PermitApproval, type PermitEvent, type Recommendation, type RepairEvent, type RepairRequest,
 } from '../lib/supabase';
 
 const listeners = new Set<() => void>();
@@ -58,6 +58,8 @@ export const usePermitApprovals = () => useTable<PermitApproval>('permit_approva
 export const usePermitEvents = () => useTable<PermitEvent>('permit_events', '*, profiles(full_name)');
 export const usePermitAttachments = () => useTable<PermitAttachment>('permit_attachments', '*, profiles(full_name)');
 export const useBadges = () => useTable<Badge>('badges');
+export const useRepairs = () => useTable<RepairRequest>('repair_requests');
+export const useRepairEvents = () => useTable<RepairEvent>('repair_events', '*, profiles(full_name)');
 export const useCourses = () => useTable<Course>('courses');
 /** Safety officers only; other roles get no rows because answers are stored here. */
 export const useCourseQuestions = () => useTable<CourseQuestion>('course_questions');
